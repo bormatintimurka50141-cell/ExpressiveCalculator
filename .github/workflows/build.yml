@@ -10,6 +10,7 @@ jobs:
           if [ -f extracted/settings.gradle.kts ]; then cp -r extracted/. .; else cp -r extracted/*/. .; fi
           sed -i 's/agp = "8.13.2"/agp = "9.1.0"/g' gradle/libs.versions.toml
           sed -i 's/compileSdk = 36/compileSdk = 37/g' app/build.gradle.kts
+          sed -i '/kotlin\.android/d' build.gradle.kts app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
