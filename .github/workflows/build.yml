@@ -7,13 +7,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -q ExpressiveCalculator.zip -d extracted
-          if [ -f extracted/gradlew ]; then mv extracted/* .; else mv extracted/*/* .; fi
+          if [ -f extracted/settings.gradle.kts ]; then cp -r extracted/. .; else cp -r extracted/*/. .; fi
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: gradle/actions/setup-gradle@v4
+      - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
